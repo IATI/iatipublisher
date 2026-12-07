@@ -4930,6 +4930,7 @@
         "form_has_borders": true,
         "label_has_borders": true,
         "is_collapsable": true,
+        "narrative_first": true,
         "label_indicator": "optional_text",
         "hover_text": "elements/element_json_schema.transactions_sub_elements_provider_organization_hover_text",
         "help_text": "",
@@ -4969,9 +4970,9 @@
         "sub_elements": {
           "narrative": {
             "name": "narrative",
-            "label": "elements/label.narrative",
+            "label": "elements/label.name",
             "type": "textarea",
-            "placeholder": "common/common.enter_narrative",
+            "placeholder": "common/common.type_name",
             "required": false,
             "criteria": "recommended",
             "add_more": true,
@@ -5005,6 +5006,7 @@
         "form_has_borders": true,
         "label_has_borders": true,
         "is_collapsable": true,
+        "narrative_first": true,
         "label_indicator": "optional_text",
         "hover_text": "elements/element_json_schema.transactions_sub_elements_receiver_organization_hover_text",
         "help_text": "",
@@ -5045,11 +5047,11 @@
           "narrative": {
             "name": "narrative",
             "type": "textarea",
-            "placeholder": "common/common.enter_narrative",
+            "label": "elements/label.name",
+            "placeholder": "common/common.type_name",
             "required": false,
             "add_more": true,
             "criteria": "recommended",
-            "label": "elements/label.narrative",
             "attr": {
               "row": 4
             },
