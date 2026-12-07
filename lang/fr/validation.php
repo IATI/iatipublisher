@@ -273,6 +273,7 @@ return [
         'receiver_org'               => [
             'exclude_operators' => 'Le champ "receiver-activity-id" de la transaction n\'est pas valide.',
         ],
+        'additional_name_required'   => 'Le nom de l\'organisation est requis pour chaque nom supplémentaire ajouté. Supprimez la ligne si elle n\'est pas nécessaire.',
     ],
     'activity_results'                                                                     => [
         'result_id' => [

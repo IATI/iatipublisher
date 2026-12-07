@@ -784,6 +784,8 @@ class TransactionRequest extends ActivityBaseRequest
                     )
                 )
             );
+            $rules = array_merge($rules, $this->refOrNarrativeRules($providerOrg, $providerOrgForm, 'organization_identifer_code', 'provider_activity_id'));
+
             $narrativeRules = $this->getErrorsForNarrative($providerOrg['narrative'], $providerOrgForm);
 
             foreach ($narrativeRules as $key => $item) {
@@ -820,6 +822,8 @@ class TransactionRequest extends ActivityBaseRequest
             foreach ($narrativeMessages as $key => $item) {
                 $messages[$key] = $item;
             }
+
+            $messages = array_merge($messages, $this->refOrNarrativeMessages($providerOrg, $providerOrgForm, 'organization_identifer_code'));
         }
 
         return $messages;
@@ -872,6 +876,8 @@ class TransactionRequest extends ActivityBaseRequest
                     )
                 )
             );
+            $rules = array_merge($rules, $this->refOrNarrativeRules($receiverOrg, $receiverOrgForm, 'organization_identifier_code', 'receiver_activity_id'));
+
             $narrativeRules = $this->getErrorsForNarrative($receiverOrg['narrative'], $receiverOrgForm);
 
             foreach ($narrativeRules as $key => $item) {
@@ -908,6 +914,8 @@ class TransactionRequest extends ActivityBaseRequest
             foreach ($narrativeMessages as $key => $item) {
                 $messages[$key] = $item;
             }
+
+            $messages = array_merge($messages, $this->refOrNarrativeMessages($receiverOrg, $receiverOrgForm, 'organization_identifier_code'));
         }
 
         return $messages;
@@ -1377,5 +1385,41 @@ class TransactionRequest extends ActivityBaseRequest
         }
 
         return $rules;
+    }
+
+    /**
+     * Rules for a provider/receiver organisation: once the section is started (type or activity id),
+     * a reference or name is required, and every name row added beyond the first must be filled.
+     */
+    private function refOrNarrativeRules(array $org, string $form, string $refKey, string $activityIdKey): array
+    {
+        $rules = [];
+        $narratives = Arr::get($org, 'narrative', []);
+
+        if (hasOnlyEmptyValues([array_column($narratives, 'narrative'), Arr::get($org, $refKey)])
+            && !hasOnlyEmptyValues([Arr::get($org, $activityIdKey), Arr::get($org, 'type')])) {
+            $rules["$form.$refKey"][] = 'required_when_narrative_is_empty';
+            $rules["$form.narrative.0.narrative"][] = 'required_when_reference_is_empty';
+        }
+
+        foreach (array_slice(array_keys($narratives), 1) as $narrativeIndex) {
+            $rules["$form.narrative.$narrativeIndex.narrative"][] = 'required';
+        }
+
+        return $rules;
+    }
+
+    private function refOrNarrativeMessages(array $org, string $form, string $refKey): array
+    {
+        $messages = [
+            "$form.$refKey.required_when_narrative_is_empty"               => trans('validation.activity_participating_org.reference_required'),
+            "$form.narrative.0.narrative.required_when_reference_is_empty" => trans('validation.activity_participating_org.name_required'),
+        ];
+
+        foreach (array_slice(array_keys(Arr::get($org, 'narrative', [])), 1) as $narrativeIndex) {
+            $messages["$form.narrative.$narrativeIndex.narrative.required"] = trans('validation.activity_transactions.additional_name_required');
+        }
+
+        return $messages;
     }
 }

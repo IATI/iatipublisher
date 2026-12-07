@@ -275,6 +275,7 @@ API',
         'receiver_org'               => [
             'exclude_operators' => 'El campo "receiver-activity-id" (identificador-actividad-receptor) de la transacción no es válido.',
         ],
+        'additional_name_required'   => 'El nombre de la organización es obligatorio en cada nombre adicional añadido. Elimine la fila si no es necesaria.',
     ],
     'activity_results'                                                                     => [
         'result_id' => [
