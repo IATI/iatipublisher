@@ -1388,22 +1388,22 @@ class TransactionRequest extends ActivityBaseRequest
     }
 
     /**
-     * Rules for a provider/receiver organisation: once the section is started (type or activity id),
-     * a reference or name is required, and every name row added beyond the first must be filled.
+     * Rules for a provider/receiver organisation: neither the reference nor the name is required on its own,
+     * but once any other field is populated (type, activity id or a name language), at least one of them must be.
+     * Same messages as participating-org.
      */
     private function refOrNarrativeRules(array $org, string $form, string $refKey, string $activityIdKey): array
     {
         $rules = [];
         $narratives = Arr::get($org, 'narrative', []);
 
-        if (hasOnlyEmptyValues([array_column($narratives, 'narrative'), Arr::get($org, $refKey)])
-            && !hasOnlyEmptyValues([Arr::get($org, $activityIdKey), Arr::get($org, 'type')])) {
+        if ($this->bothReferenceAndNarrativeEmpty($narratives, Arr::get($org, $refKey))
+            && !hasOnlyEmptyValues([Arr::get($org, $activityIdKey), Arr::get($org, 'type'), array_column($narratives, 'language')])) {
             $rules["$form.$refKey"][] = 'required_when_narrative_is_empty';
-            $rules["$form.narrative.0.narrative"][] = 'required_when_reference_is_empty';
-        }
 
-        foreach (array_slice(array_keys($narratives), 1) as $narrativeIndex) {
-            $rules["$form.narrative.$narrativeIndex.narrative"][] = 'required';
+            foreach (array_keys($narratives) as $narrativeIndex) {
+                $rules["$form.narrative.$narrativeIndex.narrative"][] = 'required_when_reference_is_empty';
+            }
         }
 
         return $rules;
@@ -1411,15 +1411,17 @@ class TransactionRequest extends ActivityBaseRequest
 
     private function refOrNarrativeMessages(array $org, string $form, string $refKey): array
     {
-        $messages = [
-            "$form.$refKey.required_when_narrative_is_empty"               => trans('validation.activity_participating_org.reference_required'),
-            "$form.narrative.0.narrative.required_when_reference_is_empty" => trans('validation.activity_participating_org.name_required'),
-        ];
+        $messages = ["$form.$refKey.required_when_narrative_is_empty" => trans('validation.activity_participating_org.reference_required')];
 
-        foreach (array_slice(array_keys(Arr::get($org, 'narrative', [])), 1) as $narrativeIndex) {
-            $messages["$form.narrative.$narrativeIndex.narrative.required"] = trans('validation.activity_transactions.additional_name_required');
+        foreach (array_keys(Arr::get($org, 'narrative', [])) as $narrativeIndex) {
+            $messages["$form.narrative.$narrativeIndex.narrative.required_when_reference_is_empty"] = trans('validation.activity_participating_org.name_required');
         }
 
         return $messages;
+    }
+
+    private function bothReferenceAndNarrativeEmpty(array $narratives, mixed $reference): bool
+    {
+        return hasOnlyEmptyValues(array_column($narratives, 'narrative')) && empty(trim((string) $reference));
     }
 }
