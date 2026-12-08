@@ -784,7 +784,7 @@ class TransactionRequest extends ActivityBaseRequest
                     )
                 )
             );
-            $rules = array_merge($rules, $this->refOrNarrativeRules($providerOrg, $providerOrgForm, 'organization_identifer_code', 'provider_activity_id'));
+            $rules = array_merge($rules, $this->refOrNarrativeRules($providerOrg, $providerOrgForm, 'organization_identifier_code', 'provider_activity_id'));
 
             $narrativeRules = $this->getErrorsForNarrative($providerOrg['narrative'], $providerOrgForm);
 
@@ -823,7 +823,7 @@ class TransactionRequest extends ActivityBaseRequest
                 $messages[$key] = $item;
             }
 
-            $messages = array_merge($messages, $this->refOrNarrativeMessages($providerOrg, $providerOrgForm, 'organization_identifer_code'));
+            $messages = array_merge($messages, $this->refOrNarrativeMessages($providerOrg, $providerOrgForm, 'organization_identifier_code'));
         }
 
         return $messages;
