@@ -36,7 +36,7 @@ class ClearStalledDownloads extends Command
             $now = Carbon::now();
 
             foreach ($possiblyStuckDownloads as $downloadStatus) {
-                $minuteDiff = $now->diffInMinutes($downloadStatus->created_at);
+                $minuteDiff = $downloadStatus->created_at->diffInMinutes($now);
 
                 if ($minuteDiff > 15) {
                     $deletableIds[] = $downloadStatus->id;
@@ -49,13 +49,13 @@ class ClearStalledDownloads extends Command
 
             DB::commit();
 
-            return 1;
+            return Command::SUCCESS;
         } catch (\Exception $e) {
             DB::rollback();
 
             $this->error('Error: ' . $e->getMessage());
 
-            return 0;
+            return Command::FAILURE;
         }
     }
 }

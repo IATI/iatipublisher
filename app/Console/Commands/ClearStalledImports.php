@@ -36,7 +36,7 @@ class ClearStalledImports extends Command
             foreach ($possiblyStuckImports as $importStatus) {
                 $orgId = $importStatus->organization_id;
 
-                $hourDiff = $now->diffInMinutes($importStatus->created_at);
+                $hourDiff = $importStatus->created_at->diffInMinutes($now);
 
                 if ($hourDiff > 15) {
                     $deletableIds[] = $importStatus->id;
