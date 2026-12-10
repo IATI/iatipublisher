@@ -89,7 +89,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
 
         foreach ($formFields as $otherIdentifierIndex => $otherIdentifier) {
             $otherIdentifierForm = sprintf('other_identifier.%s', $otherIdentifierIndex);
-            $rules[sprintf('%s.reference', $otherIdentifierForm)] = ['nullable', 'not_regex:/(&|!|\/|\||\?)/'];
+            $rules[sprintf('%s.reference', $otherIdentifierForm)] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
 
             foreach (
                 $this->getWarningForOwnerOrg(
@@ -121,7 +121,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
                 '%s.reference.not_regex',
                 $otherIdentifierForm
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
             $messages[sprintf(
                 '%s.reference_type.in',
                 $otherIdentifierForm
@@ -157,7 +157,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
             $ownerOrgForm = sprintf('%s.owner_org.%s', $formBase, $ownerOrgIndex);
             $rules[sprintf('%s.owner_org.%s.ref', $formBase, $ownerOrgIndex)] = [
                 'nullable',
-                'not_regex:/(&|!|\/|\||\?)/',
+                'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX,
             ];
 
             foreach (
@@ -212,7 +212,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
                 $formBase,
                 $ownerOrgIndex
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
 
             foreach (
                 $this->getMessagesForNarrative(
