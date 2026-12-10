@@ -76,7 +76,7 @@ class LocationRequest extends ActivityBaseRequest
 
         foreach ($formFields as $locationIndex => $location) {
             $locationForm = 'location.' . $locationIndex;
-            $rules[sprintf('%s.ref', $locationForm)] = ['nullable', 'not_regex:/(&|!|\/|\||\?)/'];
+            $rules[sprintf('%s.ref', $locationForm)] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
             $rules[sprintf('%s.location_reach.0.code', $locationForm)] = 'nullable|in:' . implode(
                 ',',
                 array_keys(
@@ -148,7 +148,7 @@ class LocationRequest extends ActivityBaseRequest
                 '%s.ref.not_regex',
                 $locationForm
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
             $messages[sprintf('%s.location_reach.0.code.in', $locationForm)] = trans(
                 'validation.this_field_is_invalid'
             );
