@@ -356,6 +356,7 @@ return [
     'this_field_is_required'                                                               => 'This field is required.',
     'period_end_cannot_be_more_than_one_year'                                              => 'Period end cannot be more than one year after period start.',
     'reference_should_not_contain_symbol'                                                  => 'Reference should not contain the symbols /, &, | or ?.',
+    'reference_should_not_contain_space_or_symbol'                                         => 'Reference should not contain spaces, line breaks or the symbols /, &, | or ?.',
     'region_code_is_invalid'                                                               => 'Region code is invalid.',
     'sector_code_is_invalid'                                                               => 'Sector code is invalid.',
     'the_capital_spend_must_be_a_number_between_0_and_100'                                 => 'The capital spend must be a number between 0 and 100',
