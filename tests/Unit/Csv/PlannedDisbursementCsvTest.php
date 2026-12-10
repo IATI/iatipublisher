@@ -156,8 +156,8 @@ class PlannedDisbursementCsvTest extends CsvBaseTest
         $this->assertContains(trans('validation.invalid_currency'), $flattenErrors);
         $this->assertContains(trans('validation.date_is_invalid'), $flattenErrors);
         $this->assertContains(trans('validation.organisation_type_is_invalid'), $flattenErrors);
-        $this->assertContains(trans('validation.reference_should_not_contain_symbol'), $flattenErrors);
+        $this->assertContains(trans('validation.reference_should_not_contain_space_or_symbol'), $flattenErrors);
         $this->assertContains(trans('validation.organisation_type_is_invalid'), $flattenErrors);
-        $this->assertContains(trans('validation.reference_should_not_contain_symbol'), $flattenErrors);
+        $this->assertContains(trans('validation.reference_should_not_contain_space_or_symbol'), $flattenErrors);
     }
 }

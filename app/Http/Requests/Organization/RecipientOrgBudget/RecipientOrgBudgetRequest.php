@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Organization\RecipientOrgBudget;
 
+use App\Http\Requests\Activity\ActivityBaseRequest;
 use App\Http\Requests\Organization\OrganizationBaseRequest;
 
 /**
@@ -18,7 +19,7 @@ class RecipientOrgBudgetRequest extends OrganizationBaseRequest
      */
     public function rules(): array
     {
-        $rules = [];
+        $rules = ['recipient_org_budget.*.recipient_org.*.ref' => ['nullable', 'not_regex:' . ActivityBaseRequest::REFERENCE_INVALID_CHARS_REGEX]];
 
         foreach (
             $this->get(
@@ -108,7 +109,7 @@ class RecipientOrgBudgetRequest extends OrganizationBaseRequest
      */
     public function messages(): array
     {
-        $messages = [];
+        $messages = ['recipient_org_budget.*.recipient_org.*.ref.not_regex' => trans('validation.reference_should_not_contain_space_or_symbol')];
 
         foreach (
             $this->get(

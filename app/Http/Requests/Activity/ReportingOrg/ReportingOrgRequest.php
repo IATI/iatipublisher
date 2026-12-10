@@ -79,7 +79,7 @@ class ReportingOrgRequest extends ActivityBaseRequest
         ];
         $rules[$reportingOrganizationForm . '.ref'] = [
             'nullable',
-            'not_regex:/(&|!|\/|\||\?)/',
+            'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX,
             $this->reportingOrgKeyExistsAndDoesntMatch('ref', $reportingOrganization, $organizationReportingOrg[0]) ? 'must_match' : '',
         ];
 
@@ -144,7 +144,7 @@ class ReportingOrgRequest extends ActivityBaseRequest
         $reportingOrganizationForm = sprintf('reporting_org.%s', $reportingOrganizationIndex);
 
         $messages[$reportingOrganizationForm . '.ref.must_match'] = trans('validation.the_reference_of_reporting_org_must_match_reference_of_reporting_org_in_organisation');
-        $messages[$reportingOrganizationForm . '.ref.not_regex'] = trans('validation.the_reference_format_for_reporting_organisation_is_invalid');
+        $messages[$reportingOrganizationForm . '.ref.not_regex'] = trans('validation.reference_should_not_contain_space_or_symbol');
 
         $messages[$reportingOrganizationForm . '.type.must_match'] = trans('validation.the_type_of_reporting_org_must_match_type_of_reporting_org_in_organisation');
         $messages[$reportingOrganizationForm . '.type.in:0,1'] = trans('validation.the_type_for_reporting_organisation_is_invalid');

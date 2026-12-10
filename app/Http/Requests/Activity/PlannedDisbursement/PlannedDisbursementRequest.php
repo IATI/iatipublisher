@@ -208,7 +208,7 @@ class PlannedDisbursementRequest extends ActivityBaseRequest
 
         foreach ($formFields as $providerOrgIndex => $providerOrg) {
             $providerOrgForm = sprintf('%s.provider_org.%s', $formBase, $providerOrgIndex);
-            $rules[sprintf('%s.ref', $providerOrgForm)] = ['nullable', 'not_regex:/(&|!|\/|\||\?)/'];
+            $rules[sprintf('%s.ref', $providerOrgForm)] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
 
             foreach (
                 $this->getWarningForNarrative(
@@ -280,7 +280,7 @@ class PlannedDisbursementRequest extends ActivityBaseRequest
                 '%s.ref.not_regex',
                 $providerOrgForm
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
 
             foreach (
                 $this->getMessagesForNarrative(
@@ -309,7 +309,7 @@ class PlannedDisbursementRequest extends ActivityBaseRequest
 
         foreach ($formFields as $receiverOrgIndex => $receiverOrg) {
             $receiverOrgForm = sprintf('%s.receiver_org.%s', $formBase, $receiverOrgIndex);
-            $rules[sprintf('%s.ref', $receiverOrgForm)] = ['nullable', 'not_regex:/(&|!|\/|\||\?)/'];
+            $rules[sprintf('%s.ref', $receiverOrgForm)] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
 
             foreach (
                 $this->getWarningForNarrative(
@@ -385,7 +385,7 @@ class PlannedDisbursementRequest extends ActivityBaseRequest
                 '%s.ref.not_regex',
                 $receiverOrgForm
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
 
             foreach (
                 $this->getMessagesForNarrative(
