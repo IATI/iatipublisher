@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Validator;
  */
 class ActivityBaseRequest extends FormRequest
 {
+    public const REFERENCE_INVALID_CHARS_REGEX = '/[\s\/&|?]/';
+
     /**
      * @var ActivityService
      */

@@ -75,7 +75,7 @@ class RelatedActivityRequest extends ActivityBaseRequest
      */
     public function getWarningForRelatedActivity(array $formFields): array
     {
-        return [];
+        return ['related_activity.*.activity_identifier' => ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX]];
     }
 
     /**
@@ -96,6 +96,8 @@ class RelatedActivityRequest extends ActivityBaseRequest
                 $baseForm
             )]
                 = trans('validation.this_field_is_invalid');
+            $messages[sprintf('%s.activity_identifier.not_regex', $baseForm)]
+                = trans('validation.reference_should_not_contain_space_or_symbol');
         }
 
         return $messages;
