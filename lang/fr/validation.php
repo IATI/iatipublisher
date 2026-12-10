@@ -356,6 +356,7 @@ return [
     'this_field_is_required'                                                               => 'Ce champ est requis.',
     'period_end_cannot_be_more_than_one_year'                                              => 'La fin de la période ne peut être postérieure de plus d\'un an par rapport au début de la période.',
     'reference_should_not_contain_symbol'                                                  => 'La référence ne doit pas contenir les symboles /, &, | ou ?',
+    'reference_should_not_contain_space_or_symbol'                                         => "La référence ne doit pas contenir d'espaces, de sauts de ligne ni les symboles /, &, | ou ?.",
     'region_code_is_invalid'                                                               => 'Le code régional n\'est pas valide.',
     'sector_code_is_invalid'                                                               => 'Le code sectoriel n\'est pas valide.',
     'the_capital_spend_must_be_a_number_between_0_and_100'                                 => 'Les dépenses en capital doivent être comprises entre 0 et 100.',

@@ -53,6 +53,7 @@ class ParticipatingOrganizationRequest extends ActivityBaseRequest
             $participatingOrgForm = 'participating_org.' . $participatingOrgIndex;
             $identifier = $participatingOrgForm . '.identifier';
             $rules[$identifier] = 'nullable|exclude_operators';
+            $rules[sprintf('%s.ref', $participatingOrgForm)] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
 
             foreach (
                 $this->getWarningForNarrative(
@@ -169,6 +170,8 @@ class ParticipatingOrganizationRequest extends ActivityBaseRequest
                 $participatingOrgForm
             )]
                 = trans('validation.activity_participating_org.reference_required');
+            $messages[sprintf('%s.ref.not_regex', $participatingOrgForm)]
+                = trans('validation.reference_should_not_contain_space_or_symbol');
             $messages[sprintf('%s.crs_channel_code.in', $participatingOrgForm)] = trans(
                 'validation.activity_participating_org.invalid_crs_channel_code'
             );

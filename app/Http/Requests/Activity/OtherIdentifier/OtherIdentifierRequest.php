@@ -157,7 +157,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
             $ownerOrgForm = sprintf('%s.owner_org.%s', $formBase, $ownerOrgIndex);
             $rules[sprintf('%s.owner_org.%s.ref', $formBase, $ownerOrgIndex)] = [
                 'nullable',
-                'not_regex:/(&|!|\/|\||\?)/',
+                'not_regex:/(\s|&|!|\/|\||\?)/',
             ];
 
             foreach (
@@ -212,7 +212,7 @@ class OtherIdentifierRequest extends ActivityBaseRequest
                 $formBase,
                 $ownerOrgIndex
             )]
-                = trans('validation.reference_should_not_contain_symbol');
+                = trans('validation.reference_should_not_contain_space_or_symbol');
 
             foreach (
                 $this->getMessagesForNarrative(
