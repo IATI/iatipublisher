@@ -109,7 +109,7 @@ class LocationCsvTest extends CsvBaseTest
         $errors = $this->getErrors($rows);
         $flattenErrors = Arr::flatten($errors);
 
-        $this->assertContains(trans('validation.reference_should_not_contain_symbol'), $flattenErrors);
+        $this->assertContains(trans('validation.reference_should_not_contain_space_or_symbol'), $flattenErrors);
         $this->assertContains(trans('validation.this_field_is_invalid'), $flattenErrors);
         $this->assertContains(trans('validation.this_field_is_invalid'), $flattenErrors);
         $this->assertContains(trans('validation.this_field_is_invalid'), $flattenErrors);

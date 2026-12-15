@@ -21,8 +21,8 @@ class OtherIdentifierXmlTest extends XmlBaseTest
         $flattenErrors = $this->getErrors($rows);
 
         $this->assertContains(trans('validation.type_is_invalid'), $flattenErrors);
-        $this->assertContains(trans('validation.reference_should_not_contain_symbol'), $flattenErrors);
-        $this->assertContains(trans('validation.reference_should_not_contain_symbol'), $flattenErrors);
+        $this->assertContains(trans('validation.reference_should_not_contain_space_or_symbol'), $flattenErrors);
+        $this->assertContains(trans('validation.reference_should_not_contain_space_or_symbol'), $flattenErrors);
         $this->assertContains(trans('validation.language_is_invalid'), $flattenErrors);
         $this->assertContains(trans('validation.narrative_is_required_when_language_is_populated'), $flattenErrors);
     }
