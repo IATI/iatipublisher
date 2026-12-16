@@ -354,7 +354,7 @@ return [
     'this_field_is_invalid'                                                                => 'Ce champ n\'est pas valide.',
     'this_field_is_required'                                                               => 'Ce champ est requis.',
     'period_end_cannot_be_more_than_one_year'                                              => 'La fin de la période ne peut être postérieure de plus d\'un an par rapport au début de la période.',
-    'reference_should_not_contain_space'                                                   => "La référence ne doit pas contenir d'espaces ni de sauts de ligne.",
+    'reference_should_not_have_leading_or_trailing_space'                                  => 'La référence ne doit pas commencer ni se terminer par un espace ou un saut de ligne.',
     'reference_should_not_contain_space_or_symbol'                                         => "La référence ne doit pas contenir d'espaces, de sauts de ligne ni les symboles /, &, | ou ?.",
     'reference_should_not_contain_symbol'                                                  => 'La référence ne doit pas contenir les symboles /, &, | ou ?',
     'region_code_is_invalid'                                                               => 'Le code régional n\'est pas valide.',
