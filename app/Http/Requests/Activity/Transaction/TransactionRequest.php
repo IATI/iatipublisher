@@ -126,7 +126,8 @@ class TransactionRequest extends ActivityBaseRequest
             return false;
         });
 
-        $rules['reference'] = ['nullable', 'not_regex:' . self::REFERENCE_INVALID_CHARS_REGEX];
+        // transaction @ref is a free xsd:string, not an org identifier: only reject leading/trailing whitespace.
+        $rules['reference'] = ['nullable', 'not_regex:/^\s|\s$/'];
 
         $tempRules = [
             $this->getTransactionDateRules(Arr::get($formFields, 'transaction_date', [])),
@@ -285,7 +286,7 @@ class TransactionRequest extends ActivityBaseRequest
     public function getMessagesForTransaction(array $formFields): array
     {
         $messages = [];
-        $messages['reference.not_regex'] = trans('validation.reference_should_not_contain_space_or_symbol');
+        $messages['reference.not_regex'] = trans('validation.reference_should_not_have_leading_or_trailing_space');
         $messages['transaction_type.0.transaction_type_code.in'] = trans(
             'validation.type_is_invalid'
         );
