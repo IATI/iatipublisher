@@ -2,7 +2,7 @@ ARG PHP_EXTS="bcmath pdo_mysql pdo_pgsql pcntl gd zip"
 ARG PHP_PECL_EXTS="redis"
 ARG MIX_ENCRYPTION_KEY
 
-FROM php:8.4.27-alpine@sha256:714ac63ece712cea6d3d397e21ce6304b4cb057b82ffe226b540aae0f028a2e2 as composer_base
+FROM php:8.4.29-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e as composer_base
 
 ARG PHP_EXTS
 ARG PHP_PECL_EXTS
@@ -49,7 +49,7 @@ RUN npm install && \
 
 RUN ./getNodeInfo.sh
 
-FROM php:8.4.27-alpine@sha256:714ac63ece712cea6d3d397e21ce6304b4cb057b82ffe226b540aae0f028a2e2 as cli
+FROM php:8.4.29-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e as cli
 
 ARG PHP_EXTS
 ARG PHP_PECL_EXTS
@@ -72,7 +72,7 @@ RUN apk add --virtual build-dependencies --no-cache ${PHPIZE_DEPS} openssl ca-ce
 COPY --from=composer_base /opt/apps/laravel-in-kubernetes /opt/apps/laravel-in-kubernetes
 COPY --from=frontend /opt/apps/laravel-in-kubernetes/public /opt/apps/laravel-in-kubernetes/public
 
-FROM php:8.4.27-fpm-alpine@sha256:a58708a9676c18f3f3dab3b9b49e39044d7d2b239543122094314dffb0ae05a7 as fpm_server
+FROM php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f as fpm_server
 
 ARG PHP_EXTS
 ARG PHP_PECL_EXTS
