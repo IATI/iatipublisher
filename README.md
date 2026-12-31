@@ -8,7 +8,7 @@ IATI – the International Aid Transparency Initiative – brings together gover
 
 ## Prerequisite
 The prerequisite for this project are:
-- php>=8.4.27
+- php>=8.4.29
 - node: 24
 - postgres: 14
 - composer: 2
@@ -37,7 +37,7 @@ Note: Make sure postgresql and redis services are up and running
 
 
 ## Framework
-This application is coded in PHP using [Laravel](https://laravel.com/docs/12.x) framework. The version of Laravel used for this project is [12.70](https://laravel.com/docs/12.x) . The application also uses [Vue 3](https://vuejs.org) (Composition API), [Typescript](https://www.typescriptlang.org) and [Tailwind](https://tailwindcss.com/).
+This application is coded in PHP using [Laravel](https://laravel.com/docs/12.x) framework. The version of Laravel used for this project is [12.78](https://laravel.com/docs/12.x) . The application also uses [Vue 3](https://vuejs.org) (Composition API), [Typescript](https://www.typescriptlang.org) and [Tailwind](https://tailwindcss.com/).
 
 
 

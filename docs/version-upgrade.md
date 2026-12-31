@@ -250,3 +250,52 @@ Resolved versions after `composer update --with-all-dependencies`:
 `vendor/bin/phpunit` after this pass: **602 tests, 931 assertions, 1
 failure** (same pre-existing `ImportActivityTest` failure, unchanged), **0
 errors, 0 deprecations**, same 4 pre-existing warnings.
+
+## laravel/framework v12.70.1 -> v12.78.0, security patch pass (2026-12-31)
+
+Trigger: `composer audit` reported 105 advisories across 18 packages
+(2 critical, 21 high, 64 medium, 18 low). No Laravel major change; stays on
+v12 per the earlier decision. PHP moved 8.4.27 -> 8.4.29 because
+`roave/security-advisories` now conflicts with PHP `>=8.4,<8.4.29`, which
+made `composer update` unresolvable at the old platform pin.
+
+### composer.json
+
+| Package | Before | After | Why |
+|---|---|---|---|
+| `php` (and `config.platform.php`) | `^8.4.27` | `^8.4.29` | PHP below 8.4.29 is flagged as vulnerable by `roave/security-advisories` |
+| `laravel/framework` | `^12.69` | `^12.78` | highest fixed floor in the 12 line is 12.77.0; 12.78.0 is the latest 12.x |
+| `predis/predis` | `^2.0` | `^3.9` | all 2.x releases are affected (`<=3.8.2`), no 2.x fix. Laravel (`^2.3\|^3.0`) and Horizon both allow 3.x; the app never calls predis directly |
+
+Resolved versions after `composer update --with-all-dependencies`, flagged
+packages only: `laravel/framework v12.78.0`, `predis/predis v3.9.0`,
+`phpseclib/phpseclib 3.0.60`, `guzzlehttp/guzzle 7.19.2`,
+`guzzlehttp/psr7 2.13.9`, `egulias/email-validator 4.0.7`,
+`league/commonmark 2.13.1`, `mtdowling/jmespath.php 2.11.0`,
+`nesbot/carbon 3.17.0`, `nette/utils v4.1.7`, `vlucas/phpdotenv v5.8.1`,
+`symfony/{error-handler,http-foundation,http-kernel,mailer,mime,psr-http-message-bridge,routing} v7.4.28`.
+
+`composer audit` after this pass: **0 advisories** (down from 105).
+
+### Docker
+
+All three Dockerfiles: `php:8.4.27-alpine` / `php:8.4.27-fpm-alpine` -> `8.4.29`, with the matching sha256 digests.
+
+### Code fixes (post-install)
+
+None needed. Cache, tags, locks, queue push/pop, pipelines and Horizon's job
+repository were checked against a real Redis on predis 3.
+
+`vendor/bin/phpunit` after this pass: **602 tests, 931 assertions, 3
+failures, 0 errors, 0 deprecations**. The same 3 failed on the untouched tree
+before the bump:
+
+- `ImportActivityTest::test_processed_data_against_actual_data`: already
+  documented above.
+- `ParticipatingOrgCsvTest::pass_if_all_valid_data` and
+  `PlannedDisbursementCsvTest::pass_if_all_valid_data`: "valid" fixtures use
+  references with spaces (`ref 1`, `ref one`), rejected on purpose since
+  `de00d000`.
+
+Deferred: `Model::preventLazyLoading()` N+1 check, not run as this is not a
+framework major.
