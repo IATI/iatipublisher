@@ -279,8 +279,7 @@ packages only: `laravel/framework v12.78.0`, `predis/predis v3.9.0`,
 
 ### Docker
 
-All three Dockerfiles: `php:8.4.27-alpine` / `php:8.4.27-fpm-alpine` ->
-`8.4.29`, with the matching sha256 digests.
+All three Dockerfiles: `php:8.4.27-alpine` / `php:8.4.27-fpm-alpine` -> `8.4.29`, with the matching sha256 digests.
 
 ### Code fixes (post-install)
 
