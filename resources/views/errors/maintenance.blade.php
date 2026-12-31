@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scheduled Maintenance - IATI Publisher</title>
+    <title>Temporarily Unavailable - IATI Publisher</title>
     <style>
         :root {
             --primary: #155366;
@@ -59,22 +59,6 @@
             font-weight: 600;
         }
 
-        .time-banner {
-            background-color: #e6f0fa;
-            border-left: 4px solid var(--primary);
-            border-radius: 4px;
-            padding: 16px;
-            margin-bottom: 30px;
-            text-align: left;
-        }
-
-        .time-banner strong {
-            color: var(--secondary);
-            font-size: 18px;
-            display: block;
-            margin-bottom: 5px;
-        }
-
         .maintenance-message {
             margin-bottom: 30px;
             color: var(--text);
@@ -91,12 +75,12 @@
             font-size: 14px;
         }
 
-        .contact-info a {
+        .maintenance-message a {
             color: var(--primary);
             text-decoration: none;
         }
 
-        .contact-info a:hover {
+        .maintenance-message a:hover {
             text-decoration: underline;
         }
 
@@ -118,30 +102,17 @@
         <img src="/images/header-logo.svg" alt="">
     </div>
 
-    <h1>@lang('custom_pages/maintenance_mode.sorry_iati_publisher_is_under_maintenance')</h1>
-
-    <div class="time-banner">
-        {{-- DYNAMIC TIMERANGE HERE --}}
-        <strong>
-            @lang('custom_pages/maintenance_mode.scheduled_maintenance', [
-                'timerange' => Cache::get('maintenance_timerange', 'Scheduled Maintenance')
-            ])
-        </strong>
-    </div>
+    <h1>@lang('custom_pages/maintenance_mode.services_temporarily_unavailable')</h1>
 
     <div class="maintenance-message">
-        @if(Cache::get('maintenance_type') === 'maintenance')
-            <p>@lang('custom_pages/maintenance_mode.iati_publisher_is_temporarily_unavailable', ['time'=> Cache::get('maintenance_timerange', 'soon')])</p>
-        @else
-            <p>@lang('custom_pages/maintenance_mode.IATI_Publisher_is_unavailable_this_week_while_we_replace_the_IATI_Registry')</p>
-            <p><a href="https://www.iaticonnect.org/technical-cop/topic/planned-downtime-1-5th-dec-iati-registry-replacement-underway">@lang('custom_pages/maintenance_mode.read_more_about_this_work_on_IATI_Connect')</a></p>
-        @endif
+        <p>@lang('custom_pages/maintenance_mode.unplanned_maintenance_message')</p>
         <br>
-        <p>@lang('custom_pages/maintenance_mode.we_appreciate_your_understanding')</p>
+        <p>@lang('custom_pages/maintenance_mode.if_your_query_is_urgent', ['contact_link' => '<strong><a href="https://iatistandard.org/en/guidance/get-support/">' . __('custom_pages/maintenance_mode.contact_us') . '</a></strong>'])</p>
     </div>
 
     <div class="contact-info">
-        <p>@lang('custom_pages/maintenance_mode.if_you_have_any_questions_or_issues', ['email' => '<strong><a href="mailto:support@iatistandard.org">support@iatistandard.org</a></strong>'])</p>
+        {{-- Rendered once by `artisan down`, so this is the time the page was last generated --}}
+        <p>@lang('custom_pages/maintenance_mode.last_updated', ['date' => now()->translatedFormat('j F Y, H:i T')])</p>
     </div>
 
 </div>
